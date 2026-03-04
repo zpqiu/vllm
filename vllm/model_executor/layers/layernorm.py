@@ -508,6 +508,7 @@ class RMSNormGated(CustomOp):
         eps: float = 1e-5,
         group_size: int | None = None,
         norm_before_gate: bool = False,
+        activation: str = "swish",
         device: torch.device | None = None,
         dtype: torch.dtype | None = None,
     ):
@@ -522,6 +523,7 @@ class RMSNormGated(CustomOp):
                         (i.e. there's only 1 group).
             norm_before_gate: If True and z is provided: out = norm(x) * silu(z)
                               If False and z is provided: out = norm(x * silu(z))
+            activation: Activation function name for gating (default: "swish")
             device: Device to create parameters on
             dtype: Data type for parameters
         """
@@ -532,6 +534,7 @@ class RMSNormGated(CustomOp):
         self.register_parameter("bias", None)
         self.group_size = group_size
         self.norm_before_gate = norm_before_gate
+        self.activation = activation
         self.reset_parameters()
 
     def reset_parameters(self):
